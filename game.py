@@ -2,18 +2,22 @@ import pygame
 import sys
 
 from scenes.main_scene import MainScene
+from scenes.home_scene import HomeScene
 
 class Game:
     def __init__(self):
         pygame.init()
         self.screen = pygame.display.set_mode((960, 540))
-        self.clock = pygame.time.Clock()
+        pygame.display.set_caption("Tennis Simulator IRL")
 
-        self.scenes = {'main': self.main_scene, 'select': self.select_scene}
+        self.clock = pygame.time.Clock()
+        self.running = True
+
+        self.scenes = {'main': MainScene(self), 'home': HomeScene(self)}
 
 
     def run(self):
-        while True:
+        while self.running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
