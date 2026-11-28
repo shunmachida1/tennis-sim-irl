@@ -8,27 +8,38 @@ class Game:
     def __init__(self):
         pygame.init()
         self.screen = pygame.display.set_mode((960, 540))
-        pygame.display.set_caption("Tennis Simulator IRL")
+        pygame.display.set_caption("Tennis Sim IRL")
 
         self.clock = pygame.time.Clock()
         self.running = True
+        
+        self.main = MainScene()
+        self.scene = "main"
 
-        self.scenes = {'main': MainScene(self), 'home': HomeScene(self)}
+        self.home = HomeScene()
 
+    def check_scene(self, events):
+        if self.scene == "main":
+            new_scene = self.main.update(self.screen, events)
+        elif self.scene == "home":
+            new_scene = self.home.update(self.screen, events)
+        if new_scene:
+            self.scene = new_scene
+
+            
 
     def run(self):
         while self.running:
-            for event in pygame.event.get():
+            events = pygame.event.get()
+
+            for event in events:
                 if event.type == pygame.QUIT:
-                    pygame.quit()
-                    sys.exit()
+                    self.running = False
+
+            self.check_scene(events)
 
             pygame.display.update()
             self.clock.tick(60)
 
-    def change_scene(self, scene):
-        self.scene = scene
-
-if __name__ == '__main__':
-    game = Game()
-    game.run()
+game = Game()
+game.run()

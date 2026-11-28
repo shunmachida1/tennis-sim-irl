@@ -4,23 +4,29 @@ from ui.container import UIContainer
 
 class MainScene:
     def __init__(self):
-        pass
-
         self.ui = UIContainer()
+        self.scene = "main"
+        self.buttons = []
 
-        start_button = Button(
+        self.start_button = Button(
             400, 250, 
             70, 50, 
             "Start", 
-            lambda: self.game.change_scene("roster")
             )
 
-        self.ui.add(start_button)
+        self.buttons.append(self.start_button)
 
-    def handle_events(self, events): #Does the action/lambda
-        self.ui.handle_events(events)
+    def detect_home(self, events):
+        for event in events:
+            click = self.start_button.check_click(event)
+            if click:
+                return "home"
 
-    def draw(self, screen):
+    def update(self, screen, events):
+        new_scene = self.detect_home(events)
+
         screen.fill((30, 30, 30))
-        self.ui.draw(screen)
+        self.ui.draw(screen, self.buttons)
+
+        return new_scene
 
