@@ -7,6 +7,10 @@ class Button():
         self.rect = pygame.Rect(x, y, width, height)
 
         self.text = text
+        self.font = pygame.font.SysFont("Arial", 20)
+
+        self.text_surface = self.font.render(self.text, True, (255, 255, 255))
+        self.text_surface_rect = self.text_surface.get_rect(center=self.rect.center)
 
     def check_click(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN:
@@ -17,3 +21,4 @@ class Button():
 
     def draw(self, screen):
         pygame.draw.rect(screen, self.color, self.rect)
+        screen.blit(self.text_surface, self.text_surface_rect)

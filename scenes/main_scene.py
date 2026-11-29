@@ -12,7 +12,6 @@ class MainScene:
         self.background = pygame.image.load("assets/main_scene_background.jpg").convert_alpha()
         self.background = pygame.transform.scale(self.background, (960, 540))
 
-
         self.start_button = Button(
             400, 250, 
             70, 50, 
