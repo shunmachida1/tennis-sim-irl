@@ -6,7 +6,12 @@ class MainScene:
     def __init__(self):
         self.ui = UIContainer()
         self.scene = "main"
+
         self.buttons = []
+
+        self.background = pygame.image.load("assets/main_scene_background.jpg").convert_alpha()
+        self.background = pygame.transform.scale(self.background, (960, 540))
+
 
         self.start_button = Button(
             400, 250, 
@@ -25,7 +30,7 @@ class MainScene:
     def update(self, screen, events):
         new_scene = self.detect_home(events)
 
-        screen.fill((30, 30, 30))
+        screen.blit(self.background, (0, 0))
         self.ui.draw(screen, self.buttons)
 
         return new_scene

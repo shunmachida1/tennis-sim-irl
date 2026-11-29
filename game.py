@@ -4,10 +4,12 @@ import sys
 from scenes.main_scene import MainScene
 from scenes.home_scene import HomeScene
 
+SCREEN_SIZE = (960, 540)
+
 class Game:
     def __init__(self):
         pygame.init()
-        self.screen = pygame.display.set_mode((960, 540))
+        self.screen = pygame.display.set_mode((960, 540), pygame.SCALED | pygame.RESIZABLE)
         pygame.display.set_caption("Tennis Sim IRL")
 
         self.clock = pygame.time.Clock()
@@ -17,6 +19,10 @@ class Game:
         self.scene = "main"
 
         self.home = HomeScene()
+
+    def toggle_fullscreen(self):
+        self.fullscreen = not self.fullscreen
+        pygame.display.toggle_fullscreen()
 
     def check_scene(self, events):
         if self.scene == "main":
