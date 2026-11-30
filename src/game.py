@@ -3,13 +3,14 @@ import sys
 
 from scenes.main_scene import MainScene
 from scenes.home_scene import HomeScene
+from game_state import GameState
 
 SCREEN_SIZE = (960, 540)
 
 class Game:
-    def __init__(self):
+    def __init__(self, state):
         pygame.init()
-        self.screen = pygame.display.set_mode((960, 540), pygame.SCALED | pygame.RESIZABLE)
+        self.screen = pygame.display.set_mode(SCREEN_SIZE, pygame.SCALED | pygame.RESIZABLE)
         pygame.display.set_caption("Tennis Sim IRL")
 
         self.clock = pygame.time.Clock()
@@ -30,9 +31,7 @@ class Game:
         elif self.scene == "home":
             new_scene = self.home.update(self.screen, events)
         if new_scene:
-            self.scene = new_scene
-
-            
+            self.scene = new_scene           
 
     def run(self):
         while self.running:

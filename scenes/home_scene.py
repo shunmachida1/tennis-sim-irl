@@ -2,13 +2,58 @@ import pygame
 
 from ui.container import UIContainer
 from ui.button import Button
+from ui.text import Text
 
 class HomeScene:
     def __init__(self):
         self.ui = UIContainer()
-        self.buttons = []
+        self.ui_elements = []
 
+        self.popularity_bar_background = pygame.image.load("assets/Loading Bar Background.png")
+        self.popularity_bar_image = pygame.image.load("assets/Loading Bar.png")
 
-    def update(self, screen, events):
-        screen.fill((0, 0, 0))
-        return None
+        self.popularity_bar_background = pygame.transform.scale(self.popularity_bar_background, (500, 100))
+        self.popularity_bar_image = pygame.transform.scale(self.popularity_bar_image, (20, 100))
+
+        self.title = Text(
+            45, 50, 
+            "Tennis Sim IRL", 
+            50, True
+        )
+
+        self.popularity_text = Text(
+            200, 180, "School Popularity", 20, False
+        )
+
+        self.back_button = Button(
+            50, 50, 100, 100, "Back"
+        )
+
+        self.ui_elements.extend([
+            self.title, 
+            self.back_button,
+            self.popularity_text
+        ])
+
+    def popularity_bar(self, screen):
+        screen.blit(self.popularity_bar_background, (50, 200))
+        screen.blit(self.popularity_bar_image, (65, 200))
+
+    def detect_back(self, events):
+        for event in events:
+            click = self.back_button.check_click(event)
+            if click:
+                return "main"
+
+        return "home"
+    
+
+    def update(self, screen, events):     
+        new_scene = self.detect_back(events)
+
+        screen.fill((36, 206, 212))
+
+        self.ui.draw(screen, self.ui_elements)
+        self.popularity_bar(screen)
+
+        return new_scene
