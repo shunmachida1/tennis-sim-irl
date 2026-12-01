@@ -27,7 +27,6 @@ class Game:
         print(self.game_state.popularity)
     
 
-
     def check_scene(self, events):
         if self.scene == "main":
             new_scene = self.main.update(self.screen, events)
