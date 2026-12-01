@@ -15,6 +15,7 @@ class HomeScene:
         self.popularity_bar_background = pygame.transform.scale(self.popularity_bar_background, (500, 100))
         self.popularity_bar_image = pygame.transform.scale(self.popularity_bar_image, (20, 100))
 
+        #Text
         self.title = Text(
             45, 50, 
             "Tennis Sim IRL", 
@@ -25,14 +26,29 @@ class HomeScene:
             200, 180, "School Popularity", 20, False
         )
 
+        #Buttons
+
         self.back_button = Button(
             50, 50, 100, 100, "Back"
+        )
+
+        self.team_button = Button(
+            50, 430, 130, 80, "Team", font_size=40
+        )
+        self.schedule_button = Button(
+            215, 430, 150, 80, "Schedule", font_size=35
+        )
+        self.play_button = Button(
+            400, 430, 170, 80, "Play Next!", font_size=35
         )
 
         self.ui_elements.extend([
             self.title, 
             self.back_button,
-            self.popularity_text
+            self.popularity_text,
+            self.team_button,
+            self.schedule_button,
+            self.play_button
         ])
 
     def popularity_bar(self, screen):

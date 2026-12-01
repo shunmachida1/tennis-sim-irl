@@ -8,18 +8,22 @@ from game_state import GameState
 SCREEN_SIZE = (960, 540)
 
 class Game:
-    def __init__(self, state):
+    def __init__(self, state=None):
         pygame.init()
         self.screen = pygame.display.set_mode(SCREEN_SIZE, pygame.SCALED | pygame.RESIZABLE)
         pygame.display.set_caption("Tennis Sim IRL")
 
         self.clock = pygame.time.Clock()
         self.running = True
-        
-        self.main = MainScene()
+
         self.scene = "main"
 
+        self.main = MainScene()
         self.home = HomeScene()
+
+        self.game_state = state
+        print(self.game_state.popularity)
+        
 
     def toggle_fullscreen(self):
         self.fullscreen = not self.fullscreen
@@ -46,5 +50,6 @@ class Game:
             pygame.display.update()
             self.clock.tick(60)
 
-game = Game()
+game_state = GameState()
+game = Game(game_state)
 game.run()
