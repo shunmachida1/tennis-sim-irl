@@ -3,6 +3,7 @@ import sys
 
 from scenes.main_scene import MainScene
 from scenes.home_scene import HomeScene
+from scenes.play_scene import PlayScene
 from game_state import GameState
 
 SCREEN_SIZE = (960, 540)
@@ -20,20 +21,19 @@ class Game:
 
         self.main = MainScene()
         self.home = HomeScene()
+        self.play = PlayScene()
 
         self.game_state = state
         print(self.game_state.popularity)
-        
-
-    def toggle_fullscreen(self):
-        self.fullscreen = not self.fullscreen
-        pygame.display.toggle_fullscreen()
+    
 
     def check_scene(self, events):
         if self.scene == "main":
             new_scene = self.main.update(self.screen, events)
         elif self.scene == "home":
             new_scene = self.home.update(self.screen, events)
+        elif self.scene == "play":
+            new_scene = self.play.update(self.screen, events)
         if new_scene:
             self.scene = new_scene           
 

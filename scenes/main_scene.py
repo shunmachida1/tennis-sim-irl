@@ -31,6 +31,7 @@ class MainScene:
             click = self.start_button.check_click(event)
             if click:
                 return "home"
+        return None
 
     def update(self, screen, events):
         new_scene = self.detect_home(events)

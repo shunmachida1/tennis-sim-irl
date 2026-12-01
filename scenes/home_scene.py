@@ -61,11 +61,20 @@ class HomeScene:
             if click:
                 return "main"
 
-        return "home"
+        return None
+
+    def detect_play(self, events):
+        for event in events:
+            click = self.play_button.check_click(event)
+            if click:
+                return "play"
+        return None
     
 
     def update(self, screen, events):     
         new_scene = self.detect_back(events)
+        if new_scene == None:
+            new_scene = self.detect_play(events)
 
         screen.fill((36, 206, 212))
 
