@@ -37,7 +37,7 @@ class TeamScene:
     def handle_events(self, events):
         for event in events:
             if self.back_button.check_click(event):
-                return "main"
+                return "home"
             
         return None
     
