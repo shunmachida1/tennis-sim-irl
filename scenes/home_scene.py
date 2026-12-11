@@ -5,7 +5,8 @@ from ui.button import Button
 from ui.text import Text
 
 class HomeScene:
-    def __init__(self):
+    def __init__(self, game_state):
+        self.game_state = game_state
         self.ui = UIContainer()
         self.ui_elements = []
 
@@ -53,7 +54,15 @@ class HomeScene:
 
     def popularity_bar(self, screen):
         screen.blit(self.popularity_bar_background, (50, 200))
-        screen.blit(self.popularity_bar_image, (65, 200))
+
+        popularity = max(0, min(100, self.game_state.popularity))
+        width = int(470 * (popularity / 100))
+
+        bar = pygame.transform.scale(
+            self.popularity_bar_image, (width, 100)
+        )
+
+        screen.blit(bar, (65, 200))
 
     def detect_back(self, events):
         for event in events:
@@ -69,12 +78,28 @@ class HomeScene:
             if click:
                 return "play"
         return None
-    
+
+    def detect_team(self, events):
+        for event in events:
+            click = self.team_button.check_click(event)
+
+            if click:
+                return "team"
+        return None
+
+    def handle_events(self, events):
+        for event in events:
+            if self.back_button.check_click(event):
+                return "main"
+            if self.play_button.check_click(event):
+                return "play"
+            if self.team_button.check_click(event):
+                return "team"
+
+        return None
 
     def update(self, screen, events):     
-        new_scene = self.detect_back(events)
-        if new_scene == None:
-            new_scene = self.detect_play(events)
+        new_scene = self.handle_events(events)
 
         screen.fill((36, 206, 212))
 

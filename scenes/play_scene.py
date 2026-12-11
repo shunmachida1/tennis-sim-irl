@@ -2,9 +2,11 @@ import pygame
 
 from ui.button import Button
 from ui.container import UIContainer
+import random
 
 class PlayScene:
-    def __init__(self):
+    def __init__(self, game_state):
+        self.game_state = game_state
         self.ui = UIContainer()
         self.ui_elements = []
 
@@ -29,8 +31,44 @@ class PlayScene:
                 return "home"
         return "play"
 
+    def detect_win(self, events):
+        for event in events:
+            click = self.win_button.check_click(event)
+            if click:
+                self.game_state.popularity += random.randint(10, 30)
+                return True
+                
+        return False
+    
+    def detect_loss(self, events):
+        for event in events:
+            click = self.loss_button.check_click(event)
+            if click:
+                self.game_state.popularity -= random.randint(10, 30)
+                return True
+                
+        return False
+
+    def handle_events(self, events):
+        for event in events:
+            if self.back_button.check_click(event):
+                return "main"
+            if self.play_button.check_click(event):
+                return "play"
+            if self.team_button.check_click(event):
+                return "team"
+
     def update(self, screen, events):
         new_scene = self.detect_back(events)
+
+        win = self.detect_win(events)
+        loss = self.detect_loss(events)
+
+        if win:
+            self.game_state.wins += 1
+        if loss:
+            self.game_state.losses += 1
+
         screen.fill((36, 206, 212))
         self.ui.draw(screen, self.ui_elements)
         return new_scene
