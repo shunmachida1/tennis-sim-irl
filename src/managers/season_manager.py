@@ -1,6 +1,7 @@
 
 class SeasonManager():
-    def __init__(self):
+    def __init__(self, game_state):
+        self.game_state = game_state
         self.current_week = 1
         self.total_weeks = 8
         self.phase = "regular_season"
@@ -23,3 +24,9 @@ class SeasonManager():
             self.current_week += 1
         else:
             self.phase = "postseason"
+
+    def record_result(self, won):
+        if won:
+            self.game_state.wins += 1
+        else:
+            self.game_state.losses += 1

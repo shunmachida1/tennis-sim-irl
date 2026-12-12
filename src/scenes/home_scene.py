@@ -92,7 +92,7 @@ class HomeScene:
             if self.back_button.check_click(event):
                 return "main"
             if self.play_button.check_click(event):
-                return "play"
+                return "before_event"
             if self.team_button.check_click(event):
                 return "team"
 

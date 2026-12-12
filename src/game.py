@@ -1,11 +1,14 @@
 import pygame
-import sys
 
 from scenes.main_scene import MainScene
 from scenes.home_scene import HomeScene
 from scenes.play_scene import PlayScene
 from scenes.team_scene import TeamScene
+
+from managers.season_manager import SeasonManager
 from game_state import GameState
+from scenes.event_scene import EventScene
+from managers.event_manager import EventManager
 
 SCREEN_SIZE = (960, 540)
 
@@ -20,14 +23,15 @@ class Game:
 
         self.scene = "main"
 
-        self.game_state = state
+        self.game_state = state or GameState()
+        self.season = SeasonManager(self.game_state)
+        self.event_manager = EventManager()
+        self.event = EventScene(self.game_state, self.event_manager)
 
         self.main = MainScene()
-        self.home = HomeScene(game_state)
-        self.play = PlayScene(game_state)
+        self.home = HomeScene(self.game_state)
+        self.play = PlayScene(self.game_state)
         self.team = TeamScene()
-
-        print(self.game_state.popularity)
 
     def check_scene(self, events):
         if self.scene == "main":
@@ -38,8 +42,19 @@ class Game:
             new_scene = self.play.update(self.screen, events)
         elif self.scene == "team":
             new_scene = self.team.update(self.screen, events)
+        elif self.scene == "event":
+            new_scene = self.event.update(self.screen, events)
         if new_scene:
-            self.scene = new_scene           
+            if new_scene == "before_event":
+                self.event.begin("before", "play")
+                self.play.begin_match(self.season.get_opponent())
+                self.scene = "event"
+            elif new_scene == "after_event":
+                self.event.begin("after", "home")
+                self.season.advance_week()
+                self.scene = "event"
+            else:
+                self.scene = new_scene
 
     def run(self):
         while self.running:
