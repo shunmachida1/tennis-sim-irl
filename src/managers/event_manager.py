@@ -62,6 +62,9 @@ class EventManager:
         events = self.before_game_events if timing == "before" else self.after_game_events
         return random.choice(events)
 
+    def should_trigger_event(self):
+        return random.random() >= 0.4
+
     def apply_choice(self, game_state, event, choice_index):
         choice = event["choices"][choice_index]
         stat, amount = next(iter(choice["effect"].items()))

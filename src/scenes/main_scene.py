@@ -20,7 +20,7 @@ class MainScene:
             )
 
         self.title = Text(
-            400, 50, 
+            480, 50, 
             "Tennis Sim IRL", 
             50, True)
 

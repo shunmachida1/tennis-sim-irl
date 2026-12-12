@@ -11,7 +11,7 @@ class TeamScene:
 
         #Text
         self.title = Text(
-            45, 50, 
+            480, 50, 
             "Your Team", 
             50, True
         )

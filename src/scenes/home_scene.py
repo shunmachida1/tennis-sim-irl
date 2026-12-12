@@ -5,8 +5,9 @@ from ui.button import Button
 from ui.text import Text
 
 class HomeScene:
-    def __init__(self, game_state):
+    def __init__(self, game_state, season):
         self.game_state = game_state
+        self.season = season
         self.ui = UIContainer()
         self.ui_elements = []
 
@@ -18,14 +19,12 @@ class HomeScene:
 
         #Text
         self.title = Text(
-            45, 50, 
+            480, 50, 
             "Tennis Sim IRL", 
             50, True
         )
 
-        self.popularity_text = Text(
-            200, 180, "School Popularity", 20, False
-        )
+        self.popularity_text = Text(200, 180, "School Popularity", 20, False)
 
         #Buttons
 
@@ -52,7 +51,7 @@ class HomeScene:
             self.play_button
         ])
 
-    def popularity_bar(self, screen):
+    def draw_popularity_bar(self, screen):
         screen.blit(self.popularity_bar_background, (50, 200))
 
         popularity = max(0, min(100, self.game_state.popularity))
@@ -63,6 +62,17 @@ class HomeScene:
         )
 
         screen.blit(bar, (65, 200))
+        Text(550, 170, f"{popularity} / 100", 24, True).draw(screen)
+
+    def draw_standings(self, screen):
+        Text(755, 125, "Standings", 28, True).draw(screen)
+        Text(675, 160, "Team", 18, True).draw(screen)
+        Text(845, 160, "W-L", 18, True).draw(screen)
+        for index, row in enumerate(self.season.get_standings()):
+            y = 188 + index * 26
+            team_color = (255, 230, 120) if row["team"] == "Your Team" else (255, 255, 255)
+            Text(675, y, row["team"], 16, False, team_color).draw(screen)
+            Text(845, y, f"{row['wins']}-{row['losses']}", 16, True, team_color).draw(screen)
 
     def detect_back(self, events):
         for event in events:
@@ -95,6 +105,8 @@ class HomeScene:
                 return "before_event"
             if self.team_button.check_click(event):
                 return "team"
+            if self.schedule_button.check_click(event):
+                return "schedule"
 
         return None
 
@@ -104,6 +116,7 @@ class HomeScene:
         screen.fill((36, 206, 212))
 
         self.ui.draw(screen, self.ui_elements)
-        self.popularity_bar(screen)
+        self.draw_popularity_bar(screen)
+        self.draw_standings(screen)
 
         return new_scene

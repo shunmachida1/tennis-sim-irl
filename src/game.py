@@ -4,6 +4,7 @@ from scenes.main_scene import MainScene
 from scenes.home_scene import HomeScene
 from scenes.play_scene import PlayScene
 from scenes.team_scene import TeamScene
+from scenes.schedule_scene import ScheduleScene
 
 from managers.season_manager import SeasonManager
 from game_state import GameState
@@ -29,9 +30,10 @@ class Game:
         self.event = EventScene(self.game_state, self.event_manager)
 
         self.main = MainScene()
-        self.home = HomeScene(self.game_state)
-        self.play = PlayScene(self.game_state)
+        self.home = HomeScene(self.game_state, self.season)
+        self.play = PlayScene(self.game_state, self.season)
         self.team = TeamScene()
+        self.schedule_scene = ScheduleScene(self.game_state, self.season)
 
     def check_scene(self, events):
         if self.scene == "main":
@@ -42,17 +44,29 @@ class Game:
             new_scene = self.play.update(self.screen, events)
         elif self.scene == "team":
             new_scene = self.team.update(self.screen, events)
+        elif self.scene == "schedule":
+            new_scene = self.schedule_scene.update(self.screen, events)
         elif self.scene == "event":
             new_scene = self.event.update(self.screen, events)
         if new_scene:
             if new_scene == "before_event":
-                self.event.begin("before", "play")
                 self.play.begin_match(self.season.get_opponent())
-                self.scene = "event"
+                if self.event_manager.should_trigger_event():
+                    self.event.begin("before", "play")
+                    self.scene = "event"
+                else:
+                    self.scene = "play"
             elif new_scene == "after_event":
-                self.event.begin("after", "home")
                 self.season.advance_week()
-                self.scene = "event"
+                if self.event_manager.should_trigger_event():
+                    self.event.begin("after", "home")
+                    self.scene = "event"
+                else:
+                    self.scene = "home"
+            elif new_scene == "home" and self.scene == "main":
+                self.game_state.reset()
+                self.season.start_new_season()
+                self.scene = "home"
             else:
                 self.scene = new_scene
 

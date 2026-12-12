@@ -13,7 +13,7 @@ class Text:
         self.text_surface = self.font.render(self.text, True, self.color)
 
         if self.center:
-            self.text_surface_rect = self.text_surface.get_rect(center=(470, self.y))
+            self.text_surface_rect = self.text_surface.get_rect(center=(self.x, self.y))
 
         else:
             self.text_surface_rect = self.text_surface.get_rect(center=(self.x, self.y))
