@@ -26,7 +26,9 @@ class ScheduleScene:
             week = index + 1
             wins, losses = self.season.get_team_record(team)
             status = f"{wins}-{losses}"
-            color = (255, 230, 120) if week == self.season.current_week and self.season.phase != "postseason" else (255, 255, 255)
+            color = (255, 255, 255)
+            if week == self.season.current_week and self.season.phase != "postseason":
+                color = (255, 230, 120)
             y = 190 + index * 31
             Text(185, y, str(week), 19, True, color).draw(screen)
             Text(480, y, team, 19, True, color).draw(screen)

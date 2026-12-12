@@ -70,7 +70,9 @@ class HomeScene:
         Text(845, 160, "W-L", 18, True).draw(screen)
         for index, row in enumerate(self.season.get_standings()):
             y = 188 + index * 26
-            team_color = (255, 230, 120) if row["team"] == "Your Team" else (255, 255, 255)
+            team_color = (255, 255, 255)
+            if row["team"] == "Your Team":
+                team_color = (255, 230, 120)
             Text(675, y, row["team"], 16, False, team_color).draw(screen)
             Text(845, y, f"{row['wins']}-{row['losses']}", 16, True, team_color).draw(screen)
 

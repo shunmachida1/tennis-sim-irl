@@ -59,7 +59,10 @@ class EventManager:
         ]
 
     def get_event(self, timing):
-        events = self.before_game_events if timing == "before" else self.after_game_events
+        if timing == "before":
+            events = self.before_game_events
+        else:
+            events = self.after_game_events
         return random.choice(events)
 
     def should_trigger_event(self):
@@ -67,11 +70,20 @@ class EventManager:
 
     def apply_choice(self, game_state, event, choice_index):
         choice = event["choices"][choice_index]
-        stat, amount = next(iter(choice["effect"].items()))
-        value = getattr(game_state, stat) + amount
-        if stat in ("morale", "popularity"):
+        for stat in choice["effect"]:
+            amount = choice["effect"][stat]
+
+        if stat == "morale":
+            value = game_state.morale + amount
             value = max(0, min(100, value))
+            game_state.morale = value
+        elif stat == "popularity":
+            value = game_state.popularity + amount
+            value = max(0, min(100, value))
+            game_state.popularity = value
         elif stat == "coins":
+            value = game_state.coins + amount
             value = max(0, value)
-        setattr(game_state, stat, value)
+            game_state.coins = value
+
         return stat, amount

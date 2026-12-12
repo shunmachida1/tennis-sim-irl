@@ -25,7 +25,10 @@ class EventScene:
 
     def update(self, screen, events):
         screen.fill((26, 39, 64))
-        heading = "BEFORE THE MATCH" if self.timing == "before" else "AFTER THE MATCH"
+        if self.timing == "before":
+            heading = "BEFORE THE MATCH"
+        else:
+            heading = "AFTER THE MATCH"
         Text(480, 55, heading, 24, True, (255, 210, 85)).draw(screen)
         Text(480, 115, self.event["name"], 38, True).draw(screen)
         Text(480, 175, self.event["description"], 22, True).draw(screen)
@@ -37,7 +40,10 @@ class EventScene:
             button.text_surface_rect = button.text_surface.get_rect(center=button.rect.center)
             coin_change = choice["effect"].get("coins", 0)
             can_afford = coin_change >= 0 or self.game_state.coins >= -coin_change
-            button.color = (52, 186, 235) if can_afford else (90, 90, 90)
+            if can_afford:
+                button.color = (52, 186, 235)
+            else:
+                button.color = (90, 90, 90)
             button.draw(screen)
 
         stats = f"Morale {self.game_state.morale}    Popularity {self.game_state.popularity}    Coins {self.game_state.coins}"

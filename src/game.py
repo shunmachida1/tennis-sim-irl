@@ -24,7 +24,7 @@ class Game:
 
         self.scene = "main"
 
-        self.game_state = state or GameState()
+        self.game_state = state
         self.season = SeasonManager(self.game_state)
         self.event_manager = EventManager()
         self.event = EventScene(self.game_state, self.event_manager)
