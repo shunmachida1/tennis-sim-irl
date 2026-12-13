@@ -12,7 +12,7 @@ class TeamScene:
         #Text
         self.title = Text(
             480, 50, 
-            "Your Team", 
+            "Kearney",
             50, True
         )
 

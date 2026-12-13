@@ -24,7 +24,17 @@ class HomeScene:
             50, True
         )
 
-        self.popularity_text = Text(200, 180, "School Popularity", 20, False)
+        self.popularity_text = Text(
+            200, 180, 
+            "School Popularity", 
+            20, False
+        )
+
+        self.morale_text = Text(
+            200, 400,
+            f"Morale: {self.game_state.morale}",
+            20, False
+        )
 
         #Buttons
 
@@ -48,7 +58,8 @@ class HomeScene:
             self.popularity_text,
             self.team_button,
             self.schedule_button,
-            self.play_button
+            self.play_button,
+            self.morale_text
         ])
 
     def draw_popularity_bar(self, screen):
@@ -62,7 +73,7 @@ class HomeScene:
         )
 
         screen.blit(bar, (65, 200))
-        Text(550, 170, f"{popularity} / 100", 24, True).draw(screen)
+        Text(550, 170, f"{popularity}%", 24, True).draw(screen)
 
     def draw_standings(self, screen):
         Text(755, 125, "Standings", 28, True).draw(screen)
@@ -71,7 +82,7 @@ class HomeScene:
         for index, row in enumerate(self.season.get_standings()):
             y = 188 + index * 26
             team_color = (255, 255, 255)
-            if row["team"] == "Your Team":
+            if row["team"] == self.season.team_name:
                 team_color = (255, 230, 120)
             Text(675, y, row["team"], 16, False, team_color).draw(screen)
             Text(845, y, f"{row['wins']}-{row['losses']}", 16, True, team_color).draw(screen)
@@ -103,7 +114,7 @@ class HomeScene:
         for event in events:
             if self.back_button.check_click(event):
                 return "main"
-            if self.play_button.check_click(event):
+            if self.play_button.check_click(event) and self.season.phase != "postseason":
                 return "before_event"
             if self.team_button.check_click(event):
                 return "team"
@@ -114,6 +125,19 @@ class HomeScene:
 
     def update(self, screen, events):     
         new_scene = self.handle_events(events)
+
+        if self.season.phase == "postseason":
+            self.play_button.text = "Season Done"
+            self.play_button.color = (90, 90, 90)
+        else:
+            self.play_button.text = "Play Next!"
+            self.play_button.color = (52, 186, 235)
+        self.play_button.text_surface = self.play_button.font.render(
+            self.play_button.text, True, (255, 255, 255)
+        )
+        self.play_button.text_surface_rect = self.play_button.text_surface.get_rect(
+            center=self.play_button.rect.center
+        )
 
         screen.fill((36, 206, 212))
 

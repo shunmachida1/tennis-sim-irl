@@ -24,7 +24,7 @@ class Game:
 
         self.scene = "main"
 
-        self.game_state = state
+        self.game_state = state or GameState()
         self.season = SeasonManager(self.game_state)
         self.event_manager = EventManager()
         self.event = EventScene(self.game_state, self.event_manager)
@@ -66,7 +66,11 @@ class Game:
             elif new_scene == "home" and self.scene == "main":
                 self.game_state.reset()
                 self.season.start_new_season()
+                self.schedule_scene.view_week = 1
                 self.scene = "home"
+            elif new_scene == "schedule":
+                self.schedule_scene.view_week = self.season.current_week
+                self.scene = "schedule"
             else:
                 self.scene = new_scene
 
