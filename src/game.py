@@ -1,6 +1,6 @@
 import pygame
 
-from scenes.main_scene import MainScene
+from scenes.start_scene import StartScene
 from scenes.home_scene import HomeScene
 from scenes.play_scene import PlayScene
 from scenes.team_scene import TeamScene
@@ -29,7 +29,7 @@ class Game:
         self.event_manager = EventManager()
         self.event = EventScene(self.game_state, self.event_manager)
 
-        self.main = MainScene()
+        self.main = StartScene()
         self.home = HomeScene(self.game_state, self.season)
         self.play = PlayScene(self.game_state, self.season)
         self.team = TeamScene()

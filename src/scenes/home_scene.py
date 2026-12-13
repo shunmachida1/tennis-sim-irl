@@ -36,6 +36,12 @@ class HomeScene:
             20, False
         )
 
+        self.coin_text = Text(
+            200, 350,
+            f"Coins: {self.game_state.coins}",
+            20, False
+        )
+
         #Buttons
 
         self.back_button = Button(
@@ -59,7 +65,8 @@ class HomeScene:
             self.team_button,
             self.schedule_button,
             self.play_button,
-            self.morale_text
+            self.morale_text,
+            self.coin_text
         ])
 
     def draw_popularity_bar(self, screen):

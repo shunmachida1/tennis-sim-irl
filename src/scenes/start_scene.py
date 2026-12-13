@@ -3,7 +3,7 @@ from ui.button import Button
 from ui.text import Text
 from ui.container import UIContainer
 
-class MainScene:
+class StartScene:
     def __init__(self):
         self.ui_container = UIContainer()
         self.scene = "main"
