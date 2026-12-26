@@ -1,17 +1,21 @@
 import pygame
 
-from scenes.start_scene import StartScene
+from game_state import GameState
+from managers.event_manager import EventManager
+from managers.season_manager import SeasonManager
+from managers.save_manager import SaveManager
+from scenes.event_scene import EventScene
 from scenes.home_scene import HomeScene
 from scenes.play_scene import PlayScene
-from scenes.team_scene import TeamScene
+from scenes.player_scene import PlayerScene
+from scenes.save_scene import SaveScene
 from scenes.schedule_scene import ScheduleScene
+from scenes.start_scene import StartScene
+from scenes.team_scene import TeamScene
 
-from managers.season_manager import SeasonManager
-from game_state import GameState
-from scenes.event_scene import EventScene
-from managers.event_manager import EventManager
 
 SCREEN_SIZE = (960, 540)
+
 
 class Game:
     def __init__(self, state=None):
@@ -21,73 +25,182 @@ class Game:
 
         self.clock = pygame.time.Clock()
         self.running = True
-
         self.scene = "main"
-
-        self.game_state = state or GameState()
+        self.game_state = state if state is not None else GameState()
         self.season = SeasonManager(self.game_state)
         self.event_manager = EventManager()
-        self.event = EventScene(self.game_state, self.event_manager)
+        self.save_manager = SaveManager()
+        self.active_save = None
 
         self.main = StartScene()
+        self.save_scene = SaveScene(self.save_manager)
+        self._build_game_scenes()
+
+    def _build_game_scenes(self):
         self.home = HomeScene(self.game_state, self.season)
         self.play = PlayScene(self.game_state, self.season)
-        self.team = TeamScene()
+        self.team = TeamScene(self.game_state)
+        self.player_scene = PlayerScene(self.game_state)
         self.schedule_scene = ScheduleScene(self.game_state, self.season)
+        self.event = EventScene(self.game_state, self.event_manager)
+
+    def start_new_game(self):
+        self.game_state.reset()
+        self.season = SeasonManager(self.game_state)
+        self.event_manager = EventManager()
+        self.active_save = self.save_manager.new_slot()
+        self._build_game_scenes()
+        self.scene = "home"
+
+    def load_game(self, filename):
+        save_data = self.save_manager.load(filename)
+        self.game_state = GameState()
+        self.game_state.__dict__.update(save_data["game_state"])
+        self.season = SeasonManager(self.game_state)
+        self.season.load_dict(save_data["season"])
+        self.event_manager = EventManager()
+        self._build_game_scenes()
+
+        play_data = save_data.get("play", {})
+        self.play.opponent = play_data.get("opponent", "")
+        self.schedule_scene.view_week = save_data.get("schedule_view_week", self.season.current_week)
+        team_filter = save_data.get("team_filter", "varsity")
+        if team_filter in self.team.rosters:
+            self.team.active_filter = team_filter
+
+        event_data = save_data.get("event", {})
+        if event_data.get("event"):
+            self.event.event = event_data["event"]
+            self.event.timing = event_data.get("timing")
+            self.event.return_scene = event_data.get("return_scene", "home")
+
+        selected_player = save_data.get("selected_player")
+        if selected_player:
+            squad = selected_player["squad"]
+            saved_player = selected_player["player"]
+            self.team.selected_squad = squad
+            self.team.selected_player = next(
+                (
+                    player for player in self.game_state.roster.get(squad, [])
+                    if player["first_name"] == saved_player["first_name"]
+                    and player["last_name"] == saved_player["last_name"]
+                ),
+                saved_player,
+            )
+            self.player_scene.set_player(self.team.selected_player, squad)
+
+        self.active_save = filename
+        self.scene = save_data.get("scene", "home")
+        if self.scene in ("main", "saves"):
+            self.scene = "home"
+
+    def save_active_game(self):
+        if not self.active_save:
+            return
+        payload = {
+            "game_state": self.game_state.__dict__,
+            "season": self.season.to_dict(),
+            "scene": self.scene,
+            "play": {"opponent": self.play.opponent},
+            "schedule_view_week": self.schedule_scene.view_week,
+            "team_filter": self.team.active_filter,
+            "selected_player": (
+                {
+                    "player": self.team.selected_player,
+                    "squad": self.team.selected_squad,
+                }
+                if self.team.selected_player else None
+            ),
+            "event": {
+                "event": self.event.event,
+                "timing": self.event.timing,
+                "return_scene": self.event.return_scene,
+            },
+        }
+        self.save_manager.save(self.active_save, payload)
 
     def check_scene(self, events):
         if self.scene == "main":
             new_scene = self.main.update(self.screen, events)
-        elif self.scene == "home":
+            if new_scene:
+                self.scene = new_scene
+            return
+
+        if self.scene == "saves":
+            action = self.save_scene.update(self.screen, events)
+            if action == "new_game":
+                self.start_new_game()
+            elif action == "main":
+                self.scene = "main"
+            elif action and action.startswith("load_save:"):
+                self.load_game(action.split(":", 1)[1])
+            return
+
+        if self.scene == "home":
             new_scene = self.home.update(self.screen, events)
         elif self.scene == "play":
             new_scene = self.play.update(self.screen, events)
         elif self.scene == "team":
             new_scene = self.team.update(self.screen, events)
+        elif self.scene == "player":
+            new_scene = self.player_scene.update(self.screen, events)
         elif self.scene == "schedule":
             new_scene = self.schedule_scene.update(self.screen, events)
         elif self.scene == "event":
             new_scene = self.event.update(self.screen, events)
-        if new_scene:
-            if new_scene == "before_event":
-                self.play.begin_match(self.season.get_opponent())
-                if self.event_manager.should_trigger_event():
-                    self.event.begin("before", "play")
-                    self.scene = "event"
-                else:
-                    self.scene = "play"
-            elif new_scene == "after_event":
-                self.season.advance_week()
-                if self.event_manager.should_trigger_event():
-                    self.event.begin("after", "home")
-                    self.scene = "event"
-                else:
-                    self.scene = "home"
-            elif new_scene == "home" and self.scene == "main":
-                self.game_state.reset()
-                self.season.start_new_season()
-                self.schedule_scene.view_week = 1
-                self.scene = "home"
-            elif new_scene == "schedule":
-                self.schedule_scene.view_week = self.season.current_week
-                self.scene = "schedule"
+        else:
+            return
+
+        if not new_scene:
+            return
+        if new_scene == "before_event":
+            self.play.begin_match(self.season.get_opponent())
+            if self.event_manager.should_trigger_event():
+                self.event.begin("before", "play")
+                self.scene = "event"
             else:
-                self.scene = new_scene
+                self.scene = "play"
+        elif new_scene == "after_event":
+            self.season.advance_week()
+            if self.event_manager.should_trigger_event():
+                self.event.begin("after", "home")
+                self.scene = "event"
+            else:
+                self.scene = "home"
+        elif new_scene == "schedule":
+            self.schedule_scene.view_week = self.season.current_week
+            self.scene = "schedule"
+        elif new_scene == "player":
+            self.player_scene.set_player(self.team.selected_player, self.team.selected_squad)
+            self.scene = "player"
+        elif new_scene == "team" and self.scene == "player":
+            self.team.selected_player = self.player_scene.player
+            self.team.selected_squad = self.player_scene.squad if self.player_scene.player else None
+            if self.player_scene.player:
+                self.team.active_filter = self.player_scene.squad
+            self.team.refresh_rosters()
+            self.scene = "team"
+        elif new_scene == "main" and self.scene == "home":
+            self.save_active_game()
+            self.scene = "main"
+        else:
+            self.scene = new_scene
 
     def run(self):
         while self.running:
             events = pygame.event.get()
-            
-
             for event in events:
                 if event.type == pygame.QUIT:
                     self.running = False
 
-            self.check_scene(events)
+            if self.running:
+                self.check_scene(events)
+                pygame.display.update()
+                self.clock.tick(60)
 
-            pygame.display.update()
-            self.clock.tick(60)
+        self.save_active_game()
+        pygame.quit()
 
-game_state = GameState()
-game = Game(game_state)
-game.run()
+
+if __name__ == "__main__":
+    Game(GameState()).run()

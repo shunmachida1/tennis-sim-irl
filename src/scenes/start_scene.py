@@ -10,13 +10,13 @@ class StartScene:
 
         self.ui = []
 
-        self.background = pygame.image.load("assets/main_scene_background.jpg").convert_alpha()
+        self.background = pygame.image.load("assets/images/main_scene_background.jpg").convert_alpha()
         self.background = pygame.transform.scale(self.background, (960, 540))
 
         self.start_button = Button(
             400, 250, 
             70, 50, 
-            "Start", 
+            "Play",
             )
 
         self.title = Text(
@@ -30,7 +30,7 @@ class StartScene:
         for event in events:
             click = self.start_button.check_click(event)
             if click:
-                return "home"
+                return "saves"
         return None
 
     def update(self, screen, events):

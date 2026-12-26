@@ -11,8 +11,8 @@ class HomeScene:
         self.ui = UIContainer()
         self.ui_elements = []
 
-        self.popularity_bar_background = pygame.image.load("assets/Loading Bar Background.png")
-        self.popularity_bar_image = pygame.image.load("assets/Loading Bar.png")
+        self.popularity_bar_background = pygame.image.load("assets/images/Loading Bar Background.png")
+        self.popularity_bar_image = pygame.image.load("assets/images/Loading Bar.png")
 
         self.popularity_bar_background = pygame.transform.scale(self.popularity_bar_background, (500, 100))
         self.popularity_bar_image = pygame.transform.scale(self.popularity_bar_image, (20, 100))

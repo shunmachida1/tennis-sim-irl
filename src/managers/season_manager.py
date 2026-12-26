@@ -161,3 +161,25 @@ class SeasonManager:
     def get_team_record(self, team):
         record = self.team_records[team]
         return record["wins"], record["losses"]
+
+    def to_dict(self):
+        return {
+            "team_name": self.team_name,
+            "opponents": self.opponents,
+            "teams": self.teams,
+            "schedule": self.schedule,
+            "current_week": self.current_week,
+            "total_weeks": self.total_weeks,
+            "phase": self.phase,
+            "team_records": self.team_records,
+        }
+
+    def load_dict(self, data):
+        self.team_name = data["team_name"]
+        self.opponents = data["opponents"]
+        self.teams = data["teams"]
+        self.schedule = data["schedule"]
+        self.current_week = data["current_week"]
+        self.total_weeks = data["total_weeks"]
+        self.phase = data["phase"]
+        self.team_records = data["team_records"]

@@ -1,0 +1,67 @@
+import csv
+import random
+
+
+def _make_player(person, role, marker):
+    attributes = {
+        "power": random.randint(50, 99),
+        "accuracy": random.randint(50, 99),
+        "agility": random.randint(50, 99),
+        "spin": random.randint(50, 99),
+    }
+    return {
+        **person,
+        "image": "assets/images/empty_picture.png",
+        "role": role,
+        "marker": marker,
+        "grade": random.randint(9, 12),
+        "record": {"wins": 0, "losses": 0},
+        "attributes": attributes,
+        "overall": sum(attributes.values()) // len(attributes),
+    }
+
+
+def generate_roster():
+    with open("assets/datasets/male_names_split.csv", newline="", encoding="utf-8") as names_file:
+        names = list(csv.DictReader(names_file))
+
+    selected = random.sample(names, 18)
+    roster = {"varsity": [], "junior varsity": [], "coaches": []}
+    players = [_make_player(person, "", "") for person in selected[:16]]
+    players.sort(key=lambda player: player["overall"], reverse=True)
+    for squad, squad_players in (("varsity", players[:8]), ("junior varsity", players[8:])):
+        for index, player in enumerate(squad_players):
+            role = f"Doubles Pair {index // 2 + 1}" if index < 4 else "Singles"
+            player["role"] = role
+            player["marker"] = "D" if index < 4 else "S"
+            roster[squad].append(player)
+    for person in selected[16:18]:
+        roster["coaches"].append({
+            **person,
+            "image": "assets/images/empty_picture.png",
+            "role": "Coach",
+            "marker": None,
+        })
+    return roster
+
+
+def fill_missing_player_details(roster):
+    """Add player stats to saves created before the stats fields existed."""
+    for squad in ("varsity", "junior varsity"):
+        for player in roster.get(squad, []):
+            if "attributes" not in player:
+                attributes = {
+                    "power": random.randint(50, 99),
+                    "accuracy": random.randint(50, 99),
+                    "agility": random.randint(50, 99),
+                    "spin": random.randint(50, 99),
+                }
+                player["attributes"] = attributes
+                player["overall"] = sum(attributes.values()) // len(attributes)
+            elif "overall" not in player:
+                values = player["attributes"].values()
+                player["overall"] = sum(values) // len(player["attributes"])
+            player.setdefault("grade", random.randint(9, 12))
+            player.setdefault("record", {"wins": 0, "losses": 0})
+            player.setdefault("marker", "D" if player.get("role", "").startswith("Doubles") else "S")
+    return roster

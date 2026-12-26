@@ -1,0 +1,659 @@
+{
+  "game_state": {
+    "popularity": 100,
+    "morale": 100,
+    "wins": 1,
+    "losses": 0,
+    "coins": 20,
+    "roster": {
+      "varsity": [
+        {
+          "first_name": "Carter",
+          "last_name": "Campbell",
+          "image": "assets/images/empty_picture.png",
+          "role": "Doubles Pair 1",
+          "marker": "D",
+          "grade": 9,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 66,
+            "accuracy": 81,
+            "agility": 87,
+            "spin": 86
+          },
+          "overall": 80
+        },
+        {
+          "first_name": "Josiah",
+          "last_name": "Gomez",
+          "image": "assets/images/empty_picture.png",
+          "role": "Doubles Pair 1",
+          "marker": "D",
+          "grade": 11,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 61,
+            "accuracy": 77,
+            "agility": 91,
+            "spin": 93
+          },
+          "overall": 80
+        },
+        {
+          "first_name": "Beau",
+          "last_name": "Ruiz",
+          "image": "assets/images/empty_picture.png",
+          "role": "Doubles Pair 2",
+          "marker": "D",
+          "grade": 10,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 92,
+            "accuracy": 87,
+            "agility": 90,
+            "spin": 50
+          },
+          "overall": 79
+        },
+        {
+          "first_name": "Adrian",
+          "last_name": "Morales",
+          "image": "assets/images/empty_picture.png",
+          "role": "Doubles Pair 2",
+          "marker": "D",
+          "grade": 9,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 80,
+            "accuracy": 55,
+            "agility": 91,
+            "spin": 86
+          },
+          "overall": 78
+        },
+        {
+          "first_name": "Asher",
+          "last_name": "Jackson",
+          "image": "assets/images/empty_picture.png",
+          "role": "Singles",
+          "marker": "S",
+          "grade": 10,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 99,
+            "accuracy": 80,
+            "agility": 83,
+            "spin": 51
+          },
+          "overall": 78
+        },
+        {
+          "first_name": "Ryan",
+          "last_name": "Kelly",
+          "image": "assets/images/empty_picture.png",
+          "role": "Singles",
+          "marker": "S",
+          "grade": 10,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 80,
+            "accuracy": 92,
+            "agility": 57,
+            "spin": 82
+          },
+          "overall": 77
+        },
+        {
+          "first_name": "Parker",
+          "last_name": "Sanders",
+          "image": "assets/images/empty_picture.png",
+          "role": "Singles",
+          "marker": "S",
+          "grade": 12,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 68,
+            "accuracy": 85,
+            "agility": 97,
+            "spin": 52
+          },
+          "overall": 75
+        },
+        {
+          "first_name": "Michael",
+          "last_name": "Thomas",
+          "image": "assets/images/empty_picture.png",
+          "role": "Doubles Pair 1",
+          "marker": "D",
+          "grade": 9,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 59,
+            "accuracy": 61,
+            "agility": 91,
+            "spin": 77
+          },
+          "overall": 72
+        }
+      ],
+      "junior varsity": [
+        {
+          "first_name": "Micah",
+          "last_name": "Hughes",
+          "image": "assets/images/empty_picture.png",
+          "role": "Doubles Pair 1",
+          "marker": "D",
+          "grade": 11,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 63,
+            "accuracy": 70,
+            "agility": 84,
+            "spin": 73
+          },
+          "overall": 72
+        },
+        {
+          "first_name": "Jack",
+          "last_name": "Anderson",
+          "image": "assets/images/empty_picture.png",
+          "role": "Doubles Pair 2",
+          "marker": "D",
+          "grade": 9,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 54,
+            "accuracy": 61,
+            "agility": 81,
+            "spin": 93
+          },
+          "overall": 72
+        },
+        {
+          "first_name": "Joseph",
+          "last_name": "Robinson",
+          "image": "assets/images/empty_picture.png",
+          "role": "Doubles Pair 2",
+          "marker": "D",
+          "grade": 9,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 60,
+            "accuracy": 64,
+            "agility": 60,
+            "spin": 95
+          },
+          "overall": 69
+        },
+        {
+          "first_name": "Jayden",
+          "last_name": "Rivera",
+          "image": "assets/images/empty_picture.png",
+          "role": "Singles",
+          "marker": "S",
+          "grade": 12,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 59,
+            "accuracy": 66,
+            "agility": 69,
+            "spin": 74
+          },
+          "overall": 67
+        },
+        {
+          "first_name": "Eli",
+          "last_name": "Morgan",
+          "image": "assets/images/empty_picture.png",
+          "role": "Singles",
+          "marker": "S",
+          "grade": 9,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 59,
+            "accuracy": 73,
+            "agility": 77,
+            "spin": 61
+          },
+          "overall": 67
+        },
+        {
+          "first_name": "Lucas",
+          "last_name": "Davis",
+          "image": "assets/images/empty_picture.png",
+          "role": "Singles",
+          "marker": "S",
+          "grade": 9,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 55,
+            "accuracy": 58,
+            "agility": 77,
+            "spin": 56
+          },
+          "overall": 61
+        },
+        {
+          "first_name": "Isaiah",
+          "last_name": "Edwards",
+          "image": "assets/images/empty_picture.png",
+          "role": "Singles",
+          "marker": "S",
+          "grade": 10,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 59,
+            "accuracy": 56,
+            "agility": 72,
+            "spin": 63
+          },
+          "overall": 62
+        }
+      ],
+      "coaches": [
+        {
+          "first_name": "Leonardo",
+          "last_name": "Howard",
+          "image": "assets/images/empty_picture.png",
+          "role": "Coach",
+          "marker": null
+        },
+        {
+          "first_name": "Jeremiah",
+          "last_name": "Castillo",
+          "image": "assets/images/empty_picture.png",
+          "role": "Coach",
+          "marker": null
+        }
+      ]
+    }
+  },
+  "season": {
+    "team_name": "Kearney",
+    "opponents": [
+      "Lincoln",
+      "Omaha",
+      "Grand Island",
+      "Fremont",
+      "Hastings",
+      "Kearney Catholic",
+      "North Platte",
+      "Scottsbluff"
+    ],
+    "teams": [
+      "Kearney",
+      "Lincoln",
+      "Omaha",
+      "Grand Island",
+      "Fremont",
+      "Hastings",
+      "Kearney Catholic",
+      "North Platte",
+      "Scottsbluff"
+    ],
+    "schedule": [
+      {
+        "matches": [
+          {
+            "team1": "Kearney Catholic",
+            "team2": "Grand Island",
+            "winner": "Grand Island"
+          },
+          {
+            "team1": "Scottsbluff",
+            "team2": "Kearney",
+            "winner": "Kearney"
+          },
+          {
+            "team1": "Omaha",
+            "team2": "Hastings",
+            "winner": "Hastings"
+          },
+          {
+            "team1": "Lincoln",
+            "team2": "North Platte",
+            "winner": "North Platte"
+          }
+        ],
+        "bye": "Fremont"
+      },
+      {
+        "matches": [
+          {
+            "team1": "Kearney Catholic",
+            "team2": "Kearney",
+            "winner": null
+          },
+          {
+            "team1": "Grand Island",
+            "team2": "Hastings",
+            "winner": null
+          },
+          {
+            "team1": "Scottsbluff",
+            "team2": "Fremont",
+            "winner": null
+          },
+          {
+            "team1": "Omaha",
+            "team2": "North Platte",
+            "winner": null
+          }
+        ],
+        "bye": "Lincoln"
+      },
+      {
+        "matches": [
+          {
+            "team1": "Kearney Catholic",
+            "team2": "Hastings",
+            "winner": null
+          },
+          {
+            "team1": "Kearney",
+            "team2": "Fremont",
+            "winner": null
+          },
+          {
+            "team1": "Grand Island",
+            "team2": "North Platte",
+            "winner": null
+          },
+          {
+            "team1": "Scottsbluff",
+            "team2": "Lincoln",
+            "winner": null
+          }
+        ],
+        "bye": "Omaha"
+      },
+      {
+        "matches": [
+          {
+            "team1": "Kearney Catholic",
+            "team2": "Fremont",
+            "winner": null
+          },
+          {
+            "team1": "Hastings",
+            "team2": "North Platte",
+            "winner": null
+          },
+          {
+            "team1": "Kearney",
+            "team2": "Lincoln",
+            "winner": null
+          },
+          {
+            "team1": "Scottsbluff",
+            "team2": "Omaha",
+            "winner": null
+          }
+        ],
+        "bye": "Grand Island"
+      },
+      {
+        "matches": [
+          {
+            "team1": "Kearney Catholic",
+            "team2": "North Platte",
+            "winner": null
+          },
+          {
+            "team1": "Fremont",
+            "team2": "Lincoln",
+            "winner": null
+          },
+          {
+            "team1": "Kearney",
+            "team2": "Omaha",
+            "winner": null
+          },
+          {
+            "team1": "Grand Island",
+            "team2": "Scottsbluff",
+            "winner": null
+          }
+        ],
+        "bye": "Hastings"
+      },
+      {
+        "matches": [
+          {
+            "team1": "Kearney Catholic",
+            "team2": "Lincoln",
+            "winner": null
+          },
+          {
+            "team1": "Fremont",
+            "team2": "Omaha",
+            "winner": null
+          },
+          {
+            "team1": "Hastings",
+            "team2": "Scottsbluff",
+            "winner": null
+          },
+          {
+            "team1": "Kearney",
+            "team2": "Grand Island",
+            "winner": null
+          }
+        ],
+        "bye": "North Platte"
+      },
+      {
+        "matches": [
+          {
+            "team1": "Lincoln",
+            "team2": "Omaha",
+            "winner": null
+          },
+          {
+            "team1": "North Platte",
+            "team2": "Scottsbluff",
+            "winner": null
+          },
+          {
+            "team1": "Fremont",
+            "team2": "Grand Island",
+            "winner": null
+          },
+          {
+            "team1": "Hastings",
+            "team2": "Kearney",
+            "winner": null
+          }
+        ],
+        "bye": "Kearney Catholic"
+      },
+      {
+        "matches": [
+          {
+            "team1": "Kearney Catholic",
+            "team2": "Omaha",
+            "winner": null
+          },
+          {
+            "team1": "Lincoln",
+            "team2": "Grand Island",
+            "winner": null
+          },
+          {
+            "team1": "North Platte",
+            "team2": "Kearney",
+            "winner": null
+          },
+          {
+            "team1": "Fremont",
+            "team2": "Hastings",
+            "winner": null
+          }
+        ],
+        "bye": "Scottsbluff"
+      },
+      {
+        "matches": [
+          {
+            "team1": "Kearney Catholic",
+            "team2": "Scottsbluff",
+            "winner": null
+          },
+          {
+            "team1": "Omaha",
+            "team2": "Grand Island",
+            "winner": null
+          },
+          {
+            "team1": "Lincoln",
+            "team2": "Hastings",
+            "winner": null
+          },
+          {
+            "team1": "North Platte",
+            "team2": "Fremont",
+            "winner": null
+          }
+        ],
+        "bye": "Kearney"
+      }
+    ],
+    "current_week": 2,
+    "total_weeks": 9,
+    "phase": "regular_season",
+    "team_records": {
+      "Kearney": {
+        "wins": 1,
+        "losses": 0
+      },
+      "Lincoln": {
+        "wins": 0,
+        "losses": 1
+      },
+      "Omaha": {
+        "wins": 0,
+        "losses": 1
+      },
+      "Grand Island": {
+        "wins": 1,
+        "losses": 0
+      },
+      "Fremont": {
+        "wins": 0,
+        "losses": 0
+      },
+      "Hastings": {
+        "wins": 1,
+        "losses": 0
+      },
+      "Kearney Catholic": {
+        "wins": 0,
+        "losses": 1
+      },
+      "North Platte": {
+        "wins": 1,
+        "losses": 0
+      },
+      "Scottsbluff": {
+        "wins": 0,
+        "losses": 1
+      }
+    }
+  },
+  "scene": "home",
+  "play": {
+    "opponent": "Scottsbluff"
+  },
+  "schedule_view_week": 1,
+  "team_filter": "coaches",
+  "selected_player": {
+    "player": {
+      "first_name": "Michael",
+      "last_name": "Thomas",
+      "image": "assets/images/empty_picture.png",
+      "role": "Doubles Pair 1",
+      "marker": "D",
+      "grade": 9,
+      "record": {
+        "wins": 1,
+        "losses": 0
+      },
+      "attributes": {
+        "power": 59,
+        "accuracy": 61,
+        "agility": 91,
+        "spin": 77
+      },
+      "overall": 72
+    },
+    "squad": "varsity"
+  },
+  "event": {
+    "event": {
+      "name": "Tough Locker Room",
+      "description": "The team is frustrated after a demanding match.",
+      "choices": [
+        {
+          "text": "Hold a team talk",
+          "effect": {
+            "morale": 8
+          }
+        },
+        {
+          "text": "Share the match highlights",
+          "effect": {
+            "popularity": 6
+          }
+        }
+      ]
+    },
+    "timing": "after",
+    "return_scene": "home"
+  },
+  "saved_at": "2026-12-26T12:50:50-06:00"
+}

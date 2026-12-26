@@ -20,6 +20,12 @@ class PlayScene:
         self.opponent = opponent or "your opponent"
         self.result_text = None
 
+    def update_player_records(self, won):
+        result = "wins" if won else "losses"
+        for squad in ("varsity", "junior varsity"):
+            for player in self.game_state.roster.get(squad, []):
+                player["record"][result] += 1
+
     def update(self, screen, events):
         screen.fill((36, 206, 212))
         Text(480, 100, f"Kearney vs. {self.opponent}", 38, True).draw(screen)
@@ -31,6 +37,7 @@ class PlayScene:
                 return "home"
             if self.win_button.check_click(event): # Win button pressed
                 self.season.record_result(True)
+                self.update_player_records(True)
                 self.game_state.popularity = min(100, self.game_state.popularity + random.randint(10, 20))
                 
                 self.game_state.morale += random.randint(10, 30)
@@ -40,6 +47,7 @@ class PlayScene:
                 return "after_event"
             if self.loss_button.check_click(event): # Loss button pressed
                 self.season.record_result(False)
+                self.update_player_records(False)
                 self.game_state.popularity = max(0, self.game_state.popularity - random.randint(5, 15))
                 self.game_state.morale -= random.randint(10, 30)
                 self.result_text = "A tough loss. The team heads back to school."
