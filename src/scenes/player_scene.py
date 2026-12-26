@@ -11,10 +11,10 @@ class PlayerScene:
         self.game_state = game_state
         self.player = None
         self.squad = "varsity"
-        self.back_button = Button(50, 50, 110, 70, "Back")
-        self.varsity_button = Button(545, 460, 145, 48, "Varsity", font_size=18)
-        self.jv_button = Button(700, 460, 170, 48, "Junior Varsity", font_size=17)
-        self.cut_button = Button(380, 460, 145, 48, "Cut Player", font_size=18)
+        self.back_button = Button(30, 30, 90, 50, "Back")
+        self.varsity_button = Button(545, 480, 155, 48, "Promote to Varsity", font_size=18)
+        self.jv_button = Button(545, 480, 230, 48, "Demote to Junior Varsity", font_size=17)
+        self.cut_button = Button(340, 480, 145, 48, "Cut Player", font_size=18)
         self.message = ""
 
     def set_player(self, player, squad):
@@ -87,7 +87,7 @@ class PlayerScene:
         else:
             self.varsity_button.draw(screen)
         if self.message:
-            Text(625, 435, self.message, 16, True, (150, 20, 20)).draw(screen)
+            Text(670, 460, self.message, 16, True, (150, 20, 20)).draw(screen)
 
         for event in events:
             if self.back_button.check_click(event):

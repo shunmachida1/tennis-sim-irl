@@ -45,7 +45,7 @@ class HomeScene:
         #Buttons
 
         self.back_button = Button(
-            50, 50, 100, 100, "Back"
+            30, 30, 90, 50, "Back"
         )
 
         self.team_button = Button(

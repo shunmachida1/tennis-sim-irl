@@ -16,7 +16,7 @@ class TeamScene:
         self.ui = UIContainer()
         self.ui_elements = []
         self.title = Text(480, 50, "Kearney", 50, True)
-        self.back_button = Button(50, 50, 100, 100, "Back")
+        self.back_button = Button(30, 30, 90, 50, "Back")
 
         self.filter_buttons = {
             "varsity": Button(183, 455, 185, 62, "Varsity", font_size=24),
@@ -43,6 +43,7 @@ class TeamScene:
 
     def _make_player_cards(self, players, squad):
         cards = []
+        players.sort(key=lambda person: person.get("overall", 0), reverse=True)
         for index, person in enumerate(players):
             row, column = divmod(index, 4)
             x = 48 + column * 217

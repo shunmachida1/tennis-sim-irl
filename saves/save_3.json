@@ -103,25 +103,6 @@
           "overall": 78
         },
         {
-          "first_name": "Ryan",
-          "last_name": "Kelly",
-          "image": "assets/images/empty_picture.png",
-          "role": "Singles",
-          "marker": "S",
-          "grade": 10,
-          "record": {
-            "wins": 1,
-            "losses": 0
-          },
-          "attributes": {
-            "power": 80,
-            "accuracy": 92,
-            "agility": 57,
-            "spin": 82
-          },
-          "overall": 77
-        },
-        {
           "first_name": "Parker",
           "last_name": "Sanders",
           "image": "assets/images/empty_picture.png",
@@ -141,23 +122,42 @@
           "overall": 75
         },
         {
-          "first_name": "Michael",
-          "last_name": "Thomas",
+          "first_name": "Isaiah",
+          "last_name": "Edwards",
           "image": "assets/images/empty_picture.png",
-          "role": "Doubles Pair 1",
-          "marker": "D",
-          "grade": 9,
+          "role": "Singles",
+          "marker": "S",
+          "grade": 10,
           "record": {
             "wins": 1,
             "losses": 0
           },
           "attributes": {
             "power": 59,
-            "accuracy": 61,
-            "agility": 91,
-            "spin": 77
+            "accuracy": 56,
+            "agility": 72,
+            "spin": 63
           },
-          "overall": 72
+          "overall": 62
+        },
+        {
+          "first_name": "Ryan",
+          "last_name": "Kelly",
+          "image": "assets/images/empty_picture.png",
+          "role": "Singles",
+          "marker": "S",
+          "grade": 10,
+          "record": {
+            "wins": 1,
+            "losses": 0
+          },
+          "attributes": {
+            "power": 80,
+            "accuracy": 92,
+            "agility": 57,
+            "spin": 82
+          },
+          "overall": 77
         }
       ],
       "junior varsity": [
@@ -274,25 +274,6 @@
             "spin": 56
           },
           "overall": 61
-        },
-        {
-          "first_name": "Isaiah",
-          "last_name": "Edwards",
-          "image": "assets/images/empty_picture.png",
-          "role": "Singles",
-          "marker": "S",
-          "grade": 10,
-          "record": {
-            "wins": 1,
-            "losses": 0
-          },
-          "attributes": {
-            "power": 59,
-            "accuracy": 56,
-            "agility": 72,
-            "spin": 63
-          },
-          "overall": 62
         }
       ],
       "coaches": [
@@ -605,31 +586,31 @@
       }
     }
   },
-  "scene": "home",
+  "scene": "team",
   "play": {
     "opponent": "Scottsbluff"
   },
   "schedule_view_week": 1,
-  "team_filter": "coaches",
+  "team_filter": "varsity",
   "selected_player": {
     "player": {
-      "first_name": "Michael",
-      "last_name": "Thomas",
+      "first_name": "Ryan",
+      "last_name": "Kelly",
       "image": "assets/images/empty_picture.png",
-      "role": "Doubles Pair 1",
-      "marker": "D",
-      "grade": 9,
+      "role": "Singles",
+      "marker": "S",
+      "grade": 10,
       "record": {
         "wins": 1,
         "losses": 0
       },
       "attributes": {
-        "power": 59,
-        "accuracy": 61,
-        "agility": 91,
-        "spin": 77
+        "power": 80,
+        "accuracy": 92,
+        "agility": 57,
+        "spin": 82
       },
-      "overall": 72
+      "overall": 77
     },
     "squad": "varsity"
   },
@@ -655,5 +636,5 @@
     "timing": "after",
     "return_scene": "home"
   },
-  "saved_at": "2026-12-26T12:50:50-06:00"
+  "saved_at": "2026-12-26T15:10:42-06:00"
 }

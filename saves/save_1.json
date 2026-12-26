@@ -624,16 +624,16 @@
       }
     }
   },
-  "scene": "team",
+  "scene": "home",
   "play": {
     "opponent": ""
   },
   "schedule_view_week": 1,
-  "team_filter": "varsity",
+  "team_filter": "junior varsity",
   "selected_player": {
     "player": {
-      "first_name": "Matthew",
-      "last_name": "Hill",
+      "first_name": "Luke",
+      "last_name": "King",
       "image": "assets/images/empty_picture.png",
       "role": "Singles",
       "marker": "S",
@@ -643,19 +643,19 @@
         "losses": 0
       },
       "attributes": {
-        "power": 83,
-        "accuracy": 77,
-        "agility": 71,
-        "spin": 71
+        "power": 86,
+        "accuracy": 99,
+        "agility": 73,
+        "spin": 91
       },
-      "overall": 75
+      "overall": 87
     },
-    "squad": "varsity"
+    "squad": "junior varsity"
   },
   "event": {
     "event": null,
     "timing": null,
     "return_scene": "home"
   },
-  "saved_at": "2026-12-26T12:49:18-06:00"
+  "saved_at": "2026-12-26T15:11:26-06:00"
 }

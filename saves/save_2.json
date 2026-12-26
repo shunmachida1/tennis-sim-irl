@@ -276,25 +276,6 @@
           "overall": 79
         },
         {
-          "first_name": "Thomas",
-          "last_name": "Hall",
-          "image": "assets/images/empty_picture.png",
-          "role": "Singles",
-          "marker": "S",
-          "grade": 12,
-          "record": {
-            "wins": 0,
-            "losses": 0
-          },
-          "attributes": {
-            "power": 62,
-            "accuracy": 96,
-            "agility": 80,
-            "spin": 99
-          },
-          "overall": 84
-        },
-        {
           "first_name": "Christian",
           "last_name": "Reed",
           "image": "assets/images/empty_picture.png",
@@ -629,12 +610,33 @@
     "opponent": ""
   },
   "schedule_view_week": 1,
-  "team_filter": "varsity",
-  "selected_player": null,
+  "team_filter": "junior varsity",
+  "selected_player": {
+    "player": {
+      "first_name": "Christian",
+      "last_name": "Reed",
+      "image": "assets/images/empty_picture.png",
+      "role": "Singles",
+      "marker": "S",
+      "grade": 11,
+      "record": {
+        "wins": 0,
+        "losses": 0
+      },
+      "attributes": {
+        "power": 58,
+        "accuracy": 99,
+        "agility": 85,
+        "spin": 91
+      },
+      "overall": 83
+    },
+    "squad": "junior varsity"
+  },
   "event": {
     "event": null,
     "timing": null,
     "return_scene": "home"
   },
-  "saved_at": "2026-12-26T12:49:50-06:00"
+  "saved_at": "2026-12-26T15:12:21-06:00"
 }
