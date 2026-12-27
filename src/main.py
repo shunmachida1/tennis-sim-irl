@@ -18,6 +18,7 @@ from scenes.schedule_scene import ScheduleScene
 from scenes.start_scene import StartScene
 from scenes.team_scene import TeamScene
 from scenes.upgrade_scene import UpgradeScene
+from scenes.coach_selection_scene import CoachSelectionScene
 
 
 SCREEN_SIZE = (960, 540)
@@ -59,7 +60,8 @@ class Game:
         self.upgrade_scene = UpgradeScene(self.game_state)
         self.active_save = self.save_manager.new_slot()
         self._build_game_scenes()
-        self.scene = "home"
+        self.coach_selection = CoachSelectionScene(self.game_state)
+        self.scene = "coach_selection"
 
     def load_game(self, filename):
         save_data = self.save_manager.load(filename)
@@ -164,6 +166,8 @@ class Game:
             new_scene = self.event.update(self.screen, events)
         elif self.scene == "upgrade":
             new_scene = self.upgrade_scene.update(self.screen, events)
+        elif self.scene == "coach_selection":
+            new_scene = self.coach_selection.update(self.screen, events)
         else:
             return
 
@@ -189,6 +193,9 @@ class Game:
         elif new_scene == "schedule":
             self.schedule_scene.view_week = self.season.current_week
             self.scene = "schedule"
+        elif new_scene == "home" and self.scene == "coach_selection":
+            self.team.refresh_rosters()
+            self.scene = "home"
         elif new_scene == "player":
             self.player_scene.set_player(self.team.selected_player, self.team.selected_squad)
             self.scene = "player"

@@ -63,10 +63,12 @@ class TeamScene:
         cards = []
         for index, person in enumerate(coaches):
             x = 285 + index * 220
-            cards.append(PlayerCard(
+            card = PlayerCard(
                 x, 205, self.CARD_WIDTH, self.CARD_HEIGHT,
                 person["last_name"], self.empty_picture, "Coach"
-            ))
+            )
+            card.overall = person.get("overall")
+            cards.append(card)
         return cards
 
     def refresh_rosters(self):

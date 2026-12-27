@@ -12,5 +12,6 @@ class GameState:
         self.practice_length = 1
         self.practice_morale_applied = False
         self.roster = None
+        self.selected_coach = None
 
         

@@ -48,9 +48,9 @@ def generate_roster():
                 pair_index = (index - 2) // 2 + 1
                 role = f"#{pair_index} Doubles Pair" if is_doubles else f"#{index + 1} Singles"
             else:
-                is_doubles = index < 4
-                pair_index = index // 2 + 1
-                role = f"#{pair_index} Doubles Pair" if is_doubles else "Singles"
+                is_doubles = index >= 2
+                pair_index = (index - 2) // 2 + 1
+                role = f"#{pair_index} Doubles Pair" if is_doubles else f"#{index + 1} Singles"
             player["role"] = role
             player["marker"] = "D" if is_doubles else "S"
             roster[squad].append(player)
