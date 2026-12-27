@@ -183,6 +183,8 @@ class Game:
                 self.scene = "play"
         elif new_scene == "after_event":
             self.season.advance_week()
+            morale_drop = {1: 0, 2: 10, 3: 20}.get(self.game_state.practice_length, 0)
+            self.game_state.morale = max(0, self.game_state.morale - morale_drop)
             if random.random() < 0.5:
                 self.upgrade_scene.begin()
                 self.scene = "upgrade"

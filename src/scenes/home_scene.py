@@ -20,7 +20,6 @@ class HomeScene:
         #Text
         self.title = Text(480, 50, "Tennis Sim IRL", 50, True)
         self.popularity_text = Text(200, 180, "School Popularity", 20, False)
-        self.morale_text = Text(200, 400,f"Morale: {self.game_state.morale}",20, False)
         self.coin_text = Text(200, 350,f"Coins: {self.game_state.coins}",20, False)
 
         #Buttons
@@ -38,7 +37,6 @@ class HomeScene:
             self.schedule_button,
             self.decisions_button,
             self.play_button,
-            self.morale_text,
             self.coin_text
         ])
 
@@ -124,6 +122,7 @@ class HomeScene:
         screen.fill((36, 206, 212))
 
         self.ui.draw(screen, self.ui_elements)
+        Text(200, 400, f"Morale: {self.game_state.morale}", 20, False).draw(screen)
         self.draw_popularity_bar(screen)
         self.draw_standings(screen)
 
