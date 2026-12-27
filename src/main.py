@@ -2,6 +2,7 @@ import random
 
 import pygame
 
+
 from managers.game_state import GameState
 
 from managers.event_manager import EventManager
