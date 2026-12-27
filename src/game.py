@@ -1,6 +1,6 @@
 import pygame
 
-from game_state import GameState
+from managers.game_state import GameState
 
 from managers.event_manager import EventManager
 from managers.season_manager import SeasonManager
