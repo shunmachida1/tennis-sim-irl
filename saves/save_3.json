@@ -782,11 +782,11 @@
       "Scottsbluff": 52
     }
   },
-  "scene": "home",
+  "scene": "schedule",
   "play": {
     "opponent": "Hastings"
   },
-  "schedule_view_week": 4,
+  "schedule_view_week": 6,
   "team_filter": "varsity",
   "selected_player": {
     "player": {
@@ -832,5 +832,5 @@
     "timing": "after",
     "return_scene": "home"
   },
-  "saved_at": "2026-12-26T18:12:39-06:00"
+  "saved_at": "2026-12-26T18:16:54-06:00"
 }

@@ -16,7 +16,7 @@ class SeasonManager:
             "Grand Island",
             "Fremont",
             "Hastings",
-            "Kearney Catholic",
+            "Lexington",
             "North Platte",
             "Scottsbluff",
         ]
