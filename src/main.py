@@ -1,3 +1,5 @@
+import random
+
 import pygame
 
 from managers.game_state import GameState
@@ -15,6 +17,7 @@ from scenes.save_scene import SaveScene
 from scenes.schedule_scene import ScheduleScene
 from scenes.start_scene import StartScene
 from scenes.team_scene import TeamScene
+from scenes.upgrade_scene import UpgradeScene
 
 
 SCREEN_SIZE = (960, 540)
@@ -32,6 +35,7 @@ class Game:
         self.game_state = state if state is not None else GameState()
         self.season = SeasonManager(self.game_state)
         self.event_manager = EventManager()
+        self.upgrade_scene = UpgradeScene(self.game_state)
         self.save_manager = SaveManager()
         self.active_save = None
 
@@ -52,6 +56,7 @@ class Game:
         self.game_state.reset()
         self.season = SeasonManager(self.game_state)
         self.event_manager = EventManager()
+        self.upgrade_scene = UpgradeScene(self.game_state)
         self.active_save = self.save_manager.new_slot()
         self._build_game_scenes()
         self.scene = "home"
@@ -61,9 +66,11 @@ class Game:
         self.game_state = GameState()
         self.game_state.__dict__.update(save_data["game_state"])
         self.game_state.__dict__.setdefault("practice_length", 1)
+        self.game_state.__dict__.setdefault("practice_morale_applied", False)
         self.season = SeasonManager(self.game_state)
         self.season.load_dict(save_data["season"])
         self.event_manager = EventManager()
+        self.upgrade_scene = UpgradeScene(self.game_state)
         self._build_game_scenes()
 
         play_data = save_data.get("play", {})
@@ -155,6 +162,8 @@ class Game:
             new_scene = self.schedule_scene.update(self.screen, events)
         elif self.scene == "event":
             new_scene = self.event.update(self.screen, events)
+        elif self.scene == "upgrade":
+            new_scene = self.upgrade_scene.update(self.screen, events)
         else:
             return
 
@@ -169,7 +178,10 @@ class Game:
                 self.scene = "play"
         elif new_scene == "after_event":
             self.season.advance_week()
-            if self.event_manager.should_trigger_event():
+            if random.random() < 0.5:
+                self.upgrade_scene.begin()
+                self.scene = "upgrade"
+            elif self.event_manager.should_trigger_event():
                 self.event.begin("after", "home")
                 self.scene = "event"
             else:

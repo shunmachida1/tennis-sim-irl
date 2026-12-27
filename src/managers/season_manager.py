@@ -6,6 +6,14 @@ def _generate_opponent_overall():
     return random.randint(50, maximum)
 
 
+def _ensure_team_in_overall_range(team_overalls, minimum=80, maximum=90):
+    if any(minimum <= overall <= maximum for overall in team_overalls.values()):
+        return
+    if team_overalls:
+        team = random.choice(list(team_overalls))
+        team_overalls[team] = random.randint(minimum, maximum)
+
+
 class SeasonManager:
     def __init__(self, game_state):
         self.game_state = game_state
@@ -22,6 +30,7 @@ class SeasonManager:
         ]
         self.teams = [self.team_name] + self.opponents
         self.team_overalls = {team: _generate_opponent_overall() for team in self.opponents}
+        _ensure_team_in_overall_range(self.team_overalls)
         self.start_new_season()
 
     def get_team_overall(self, team):
@@ -203,3 +212,4 @@ class SeasonManager:
         self.phase = data["phase"]
         self.team_records = data["team_records"]
         self.team_overalls = data.get("team_overalls", {team: _generate_opponent_overall() for team in self.opponents})
+        _ensure_team_in_overall_range(self.team_overalls)

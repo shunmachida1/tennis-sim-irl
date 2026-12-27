@@ -10,6 +10,7 @@ class GameState:
         self.losses = 0
         self.coins = 20
         self.practice_length = 1
+        self.practice_morale_applied = False
         self.roster = None
 
         

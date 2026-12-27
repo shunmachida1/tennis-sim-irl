@@ -19,6 +19,10 @@ class DecisionsScene:
             for hours, button in self.practice_buttons.items():
                 if button.check_click(event):
                     self.game_state.practice_length = hours
+                    if not getattr(self.game_state, "practice_morale_applied", False):
+                        morale_drop = {1: 0, 2: 10, 3: 30}[hours]
+                        self.game_state.morale = max(0, self.game_state.morale - morale_drop)
+                        self.game_state.practice_morale_applied = True
 
         screen.fill((36, 206, 212))
         self.back_button.draw(screen)

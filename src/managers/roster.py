@@ -21,6 +21,17 @@ def _make_player(person, role, marker):
     }
 
 
+def _apply_star_player_mechanic(players):
+    """Give one generated player an overall in the 90s."""
+    star = random.choice(players)
+    star["attributes"] = {
+        attribute: random.randint(90, 99)
+        for attribute in star["attributes"]
+    }
+    star["overall"] = sum(star["attributes"].values()) // len(star["attributes"])
+    star["star_player"] = True
+
+
 def generate_roster():
     with open("assets/datasets/male_names_split.csv", newline="", encoding="utf-8") as names_file:
         names = list(csv.DictReader(names_file))
@@ -28,6 +39,7 @@ def generate_roster():
     selected = random.sample(names, 18)
     roster = {"varsity": [], "junior varsity": [], "coaches": []}
     players = [_make_player(person, "", "") for person in selected[:16]]
+    _apply_star_player_mechanic(players)
     players.sort(key=lambda player: player["overall"], reverse=True)
     for squad, squad_players in (("varsity", players[:8]), ("junior varsity", players[8:])):
         for index, player in enumerate(squad_players):
