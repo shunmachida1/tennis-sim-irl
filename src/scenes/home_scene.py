@@ -18,45 +18,17 @@ class HomeScene:
         self.popularity_bar_image = pygame.transform.scale(self.popularity_bar_image, (20, 100))
 
         #Text
-        self.title = Text(
-            480, 50, 
-            "Tennis Sim IRL", 
-            50, True
-        )
-
-        self.popularity_text = Text(
-            200, 180, 
-            "School Popularity", 
-            20, False
-        )
-
-        self.morale_text = Text(
-            200, 400,
-            f"Morale: {self.game_state.morale}",
-            20, False
-        )
-
-        self.coin_text = Text(
-            200, 350,
-            f"Coins: {self.game_state.coins}",
-            20, False
-        )
+        self.title = Text(480, 50, "Tennis Sim IRL", 50, True)
+        self.popularity_text = Text(200, 180, "School Popularity", 20, False)
+        self.morale_text = Text(200, 400,f"Morale: {self.game_state.morale}",20, False)
+        self.coin_text = Text(200, 350,f"Coins: {self.game_state.coins}",20, False)
 
         #Buttons
-
-        self.back_button = Button(
-            30, 30, 90, 50, "Back"
-        )
-
-        self.team_button = Button(
-            50, 430, 130, 80, "Team", font_size=40
-        )
-        self.schedule_button = Button(
-            215, 430, 150, 80, "Schedule", font_size=35
-        )
-        self.play_button = Button(
-            400, 430, 170, 80, "Play Next!", font_size=35
-        )
+        self.back_button = Button(30, 30, 90, 50, "Back")
+        self.team_button = Button(50, 430, 130, 80, "Team", font_size=40)
+        self.schedule_button = Button(195, 430, 150, 80, "Schedule", font_size=30)
+        self.decisions_button = Button(360, 430, 170, 80, "Decisions", font_size=30)
+        self.play_button = Button(545, 430, 170, 80, "Play Next!", font_size=30)
 
         self.ui_elements.extend([
             self.title, 
@@ -64,6 +36,7 @@ class HomeScene:
             self.popularity_text,
             self.team_button,
             self.schedule_button,
+            self.decisions_button,
             self.play_button,
             self.morale_text,
             self.coin_text
@@ -127,6 +100,8 @@ class HomeScene:
                 return "team"
             if self.schedule_button.check_click(event):
                 return "schedule"
+            if self.decisions_button.check_click(event):
+                return "decisions"
 
         return None
 

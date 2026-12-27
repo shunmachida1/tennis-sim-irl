@@ -9,6 +9,7 @@ class GameState:
         self.wins = 0
         self.losses = 0
         self.coins = 20
+        self.practice_length = 1
         self.roster = None
 
         

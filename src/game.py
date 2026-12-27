@@ -1,10 +1,13 @@
 import pygame
 
 from game_state import GameState
+
 from managers.event_manager import EventManager
 from managers.season_manager import SeasonManager
 from managers.save_manager import SaveManager
+
 from scenes.event_scene import EventScene
+from scenes.decisions_scene import DecisionsScene
 from scenes.home_scene import HomeScene
 from scenes.play_scene import PlayScene
 from scenes.player_scene import PlayerScene
@@ -40,6 +43,7 @@ class Game:
         self.home = HomeScene(self.game_state, self.season)
         self.play = PlayScene(self.game_state, self.season)
         self.team = TeamScene(self.game_state)
+        self.decisions_scene = DecisionsScene(self.game_state)
         self.player_scene = PlayerScene(self.game_state)
         self.schedule_scene = ScheduleScene(self.game_state, self.season)
         self.event = EventScene(self.game_state, self.event_manager)
@@ -56,6 +60,7 @@ class Game:
         save_data = self.save_manager.load(filename)
         self.game_state = GameState()
         self.game_state.__dict__.update(save_data["game_state"])
+        self.game_state.__dict__.setdefault("practice_length", 1)
         self.season = SeasonManager(self.game_state)
         self.season.load_dict(save_data["season"])
         self.event_manager = EventManager()
@@ -91,8 +96,8 @@ class Game:
 
         self.active_save = filename
         self.scene = save_data.get("scene", "home")
-        if self.scene in ("main", "saves"):
-            self.scene = "home"
+        
+        self.scene = "home"
 
     def save_active_game(self):
         if not self.active_save:
@@ -142,6 +147,8 @@ class Game:
             new_scene = self.play.update(self.screen, events)
         elif self.scene == "team":
             new_scene = self.team.update(self.screen, events)
+        elif self.scene == "decisions":
+            new_scene = self.decisions_scene.update(self.screen, events)
         elif self.scene == "player":
             new_scene = self.player_scene.update(self.screen, events)
         elif self.scene == "schedule":

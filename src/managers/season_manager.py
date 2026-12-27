@@ -1,6 +1,11 @@
 import random
 
 
+def _generate_opponent_overall():
+    maximum = 99 if random.random() < 0.4 else 80
+    return random.randint(50, maximum)
+
+
 class SeasonManager:
     def __init__(self, game_state):
         self.game_state = game_state
@@ -16,7 +21,23 @@ class SeasonManager:
             "Scottsbluff",
         ]
         self.teams = [self.team_name] + self.opponents
+        self.team_overalls = {team: _generate_opponent_overall() for team in self.opponents}
         self.start_new_season()
+
+    def get_team_overall(self, team):
+        if team == self.team_name:
+            players = self.game_state.roster.get("varsity", []) if self.game_state.roster else []
+            if players:
+                return round(sum(player.get("overall", 0) for player in players) / len(players))
+            return 0
+        return self.team_overalls.get(team, 0)
+
+    def _simulate_school_match(self, first_team, second_team):
+        first_overall = self.get_team_overall(first_team)
+        second_overall = self.get_team_overall(second_team)
+        first_win_probability = 0.5 + (first_overall ** 2 - second_overall ** 2) / 10667
+        first_win_probability = max(0.0, min(1.0, first_win_probability))
+        return first_team if random.random() < first_win_probability else second_team
 
     def start_new_season(self):
         teams = self.teams.copy()
@@ -72,7 +93,7 @@ class SeasonManager:
                 return match["team1"]
         return None
 
-    def record_result(self, won):
+    def record_result(self, won, player_results=None, team_score=None):
         week = self.schedule[self.current_week - 1]
         for match in week["matches"]:
             if match["team1"] == self.team_name:
@@ -85,12 +106,13 @@ class SeasonManager:
                     winner = self.team_name
                 else:
                     winner = match["team1"]
-            elif random.randint(0, 1) == 0:
-                winner = match["team1"]
             else:
-                winner = match["team2"]
+                winner = self._simulate_school_match(match["team1"], match["team2"])
 
             match["winner"] = winner
+            if self.team_name in (match["team1"], match["team2"]):
+                match["player_results"] = player_results or []
+                match["team_score"] = team_score or {"wins": int(won), "losses": int(not won)}
             self.record_team_win(match["team1"], match["team2"], winner)
 
         if won:
@@ -110,11 +132,7 @@ class SeasonManager:
     def simulate_bye_week(self):
         week = self.schedule[self.current_week - 1]
         for match in week["matches"]:
-            if random.randint(0, 1) == 0:
-                winner = match["team1"]
-            else:
-                winner = match["team2"]
-
+            winner = self._simulate_school_match(match["team1"], match["team2"])
             match["winner"] = winner
             self.record_team_win(match["team1"], match["team2"], winner)
 
@@ -172,6 +190,7 @@ class SeasonManager:
             "total_weeks": self.total_weeks,
             "phase": self.phase,
             "team_records": self.team_records,
+            "team_overalls": self.team_overalls,
         }
 
     def load_dict(self, data):
@@ -183,3 +202,4 @@ class SeasonManager:
         self.total_weeks = data["total_weeks"]
         self.phase = data["phase"]
         self.team_records = data["team_records"]
+        self.team_overalls = data.get("team_overalls", {team: _generate_opponent_overall() for team in self.opponents})

@@ -4,7 +4,7 @@ from ui.button import Button
 from ui.container import UIContainer
 from ui.player_card import PlayerCard
 from ui.text import Text
-from roster import fill_missing_player_details, generate_roster
+from managers.roster import fill_missing_player_details, generate_roster
 
 
 class TeamScene:
@@ -100,6 +100,15 @@ class TeamScene:
 
         for card in self.rosters[self.active_filter]:
             card.draw(screen)
+
+        for label, squad, center_x in (("Varsity", "varsity", 825), ("Junior Varsity", "junior varsity", 910)):
+            players = self.game_state.roster.get(squad, [])
+            overall = round(sum(player.get("overall", 0) for player in players) / len(players)) if players else 0
+            Text(center_x, 22, label, 14, True).draw(screen)
+            circle = pygame.Rect(center_x - 32, 34, 64, 64)
+            pygame.draw.ellipse(screen, (24, 123, 151), circle)
+            overall_text = pygame.font.SysFont("Arial", 22, bold=True).render(str(overall), True, (255, 255, 255))
+            screen.blit(overall_text, overall_text.get_rect(center=circle.center))
 
         for roster_filter, button in self.filter_buttons.items():
             button.color = (25, 115, 145) if roster_filter == self.active_filter else (52, 186, 235)

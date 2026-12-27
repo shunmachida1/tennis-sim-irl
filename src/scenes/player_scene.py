@@ -61,7 +61,7 @@ class PlayerScene:
             Text(480, 250, "Player not found", 30, True).draw(screen)
             return None
 
-        if self.player.get("role", "").startswith("Doubles"):
+        if "Doubles" in self.player.get("role", ""):
             position = "Doubles"
         else:
             position = "Singles"

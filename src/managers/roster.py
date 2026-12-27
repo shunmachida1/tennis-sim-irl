@@ -31,9 +31,16 @@ def generate_roster():
     players.sort(key=lambda player: player["overall"], reverse=True)
     for squad, squad_players in (("varsity", players[:8]), ("junior varsity", players[8:])):
         for index, player in enumerate(squad_players):
-            role = f"Doubles Pair {index // 2 + 1}" if index < 4 else "Singles"
+            if squad == "varsity":
+                is_doubles = index >= 2
+                pair_index = (index - 2) // 2 + 1
+                role = f"#{pair_index} Doubles Pair" if is_doubles else f"#{index + 1} Singles"
+            else:
+                is_doubles = index < 4
+                pair_index = index // 2 + 1
+                role = f"#{pair_index} Doubles Pair" if is_doubles else "Singles"
             player["role"] = role
-            player["marker"] = "D" if index < 4 else "S"
+            player["marker"] = "D" if is_doubles else "S"
             roster[squad].append(player)
     for person in selected[16:18]:
         roster["coaches"].append({

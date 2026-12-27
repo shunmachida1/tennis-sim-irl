@@ -14,7 +14,8 @@ class ScheduleScene:
     def draw_record(self, screen, team, x, y):
         wins, losses = self.season.get_team_record(team)
         color = (255, 255, 0) if team == self.season.team_name else (255, 255, 255)
-        Text(x, y, f"{team} ({wins}-{losses})", 19, True, color).draw(screen)
+        overall = self.season.get_team_overall(team)
+        Text(x, y, f"{team} (OVR {overall}) ({wins}-{losses})", 19, True, color).draw(screen)
 
     def draw_week(self, screen):
         week = self.season.schedule[self.view_week - 1]
@@ -29,7 +30,9 @@ class ScheduleScene:
             if match["winner"] is None:
                 result = "Scheduled"
             else:
-                result = f"Winner: {match['winner']}"
+                score = match.get("team_score")
+                result = (f"Winner: {match['winner']} ({score['wins']}-{score['losses']})"
+                          if score else f"Winner: {match['winner']}")
             Text(480, y + 23, result, 16, True, (255, 230, 120)).draw(screen)
 
         if week["bye"] is not None:
