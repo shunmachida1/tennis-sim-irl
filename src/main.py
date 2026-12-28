@@ -185,7 +185,8 @@ class Game:
             self.season.advance_week()
             morale_drop = {1: 0, 2: 10, 3: 20}.get(self.game_state.practice_length, 0)
             self.game_state.morale = max(0, self.game_state.morale - morale_drop)
-            if random.random() < 0.5:
+            upgrade_chance = {1: 0.3, 2: 0.4, 3: 0.5}.get(self.game_state.practice_length, 0.3)
+            if random.random() < upgrade_chance:
                 self.upgrade_scene.begin()
                 self.scene = "upgrade"
             elif self.event_manager.should_trigger_event():

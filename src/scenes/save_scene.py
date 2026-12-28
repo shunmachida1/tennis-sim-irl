@@ -10,8 +10,8 @@ class SaveScene:
         self.page = 0
         self.new_game_button = Button(365, 465, 230, 55, "New Game", font_size=26)
         self.back_button = Button(50, 50, 110, 70, "Back")
-        self.previous_button = Button(245, 465, 100, 55, "Previous", font_size=18)
-        self.next_button = Button(615, 465, 100, 55, "Next", font_size=18)
+        self.previous_button = Button(225, 465, 130, 55, "Previous Page", font_size=18)
+        self.next_button = Button(615, 465, 130, 55, "Next Page", font_size=18)
 
     def update(self, screen, events):
         screen.fill((36, 206, 212))

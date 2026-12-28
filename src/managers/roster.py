@@ -32,6 +32,27 @@ def _apply_star_player_mechanic(players):
     star["star_player"] = True
 
 
+def assign_player_roles(roster):
+    """Assign each squad's roles from current overall rankings."""
+    for squad in ("varsity", "junior varsity"):
+        players = roster.get(squad, [])
+        players.sort(key=lambda player: player.get("overall", 0), reverse=True)
+        # Keep two ranked singles, plus a third singles slot when an odd
+        # roster would otherwise leave one doubles player without a partner.
+        singles_count = min(2, len(players))
+        if (len(players) - singles_count) % 2:
+            singles_count += 1
+        for index, player in enumerate(players):
+            if index < singles_count:
+                player["role"] = f"#{index + 1} Singles"
+                player["marker"] = "S"
+            else:
+                pair_index = (index - singles_count) // 2 + 1
+                player["role"] = f"#{pair_index} Doubles Pair"
+                player["marker"] = "D"
+    return roster
+
+
 def generate_roster():
     with open("assets/datasets/male_names_split.csv", newline="", encoding="utf-8") as names_file:
         names = list(csv.DictReader(names_file))
@@ -41,19 +62,9 @@ def generate_roster():
     players = [_make_player(person, "", "") for person in selected[:16]]
     _apply_star_player_mechanic(players)
     players.sort(key=lambda player: player["overall"], reverse=True)
-    for squad, squad_players in (("varsity", players[:8]), ("junior varsity", players[8:])):
-        for index, player in enumerate(squad_players):
-            if squad == "varsity":
-                is_doubles = index >= 2
-                pair_index = (index - 2) // 2 + 1
-                role = f"#{pair_index} Doubles Pair" if is_doubles else f"#{index + 1} Singles"
-            else:
-                is_doubles = index >= 2
-                pair_index = (index - 2) // 2 + 1
-                role = f"#{pair_index} Doubles Pair" if is_doubles else f"#{index + 1} Singles"
-            player["role"] = role
-            player["marker"] = "D" if is_doubles else "S"
-            roster[squad].append(player)
+    roster["varsity"] = players[:8]
+    roster["junior varsity"] = players[8:]
+    assign_player_roles(roster)
     for person in selected[16:18]:
         roster["coaches"].append({
             **person,
@@ -82,5 +93,4 @@ def fill_missing_player_details(roster):
                 player["overall"] = sum(values) // len(player["attributes"])
             player.setdefault("grade", random.randint(9, 12))
             player.setdefault("record", {"wins": 0, "losses": 0})
-            player.setdefault("marker", "D" if player.get("role", "").startswith("Doubles") else "S")
-    return roster
+    return assign_player_roles(roster)

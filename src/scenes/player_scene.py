@@ -1,5 +1,6 @@
 import pygame
 
+from managers.roster import assign_player_roles
 from ui.button import Button
 from ui.text import Text
 
@@ -31,12 +32,14 @@ class PlayerScene:
             return
         self.game_state.roster[self.squad].remove(self.player)
         destination_players.append(self.player)
+        assign_player_roles(self.game_state.roster)
         self.squad = destination
         self.message = ""
 
     def cut_player(self):
         if self.player:
             self.game_state.roster[self.squad].remove(self.player)
+            assign_player_roles(self.game_state.roster)
             self.player = None
             self.message = "Player cut from the team."
 
