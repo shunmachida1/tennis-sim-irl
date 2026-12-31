@@ -3,3 +3,12 @@
 __pycache__/
 
 saves/
+
+MP_DATA/
+datasets/
+
+
+Logs/
+wandb/
+
+tests/

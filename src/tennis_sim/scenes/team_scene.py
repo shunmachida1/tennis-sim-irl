@@ -1,10 +1,10 @@
 import pygame
 
-from ui.button import Button
-from ui.container import UIContainer
-from ui.player_card import PlayerCard
-from ui.text import Text
-from managers.roster import fill_missing_player_details, generate_roster
+from tennis_sim.ui.button import Button
+from tennis_sim.ui.container import UIContainer
+from tennis_sim.ui.player_card import PlayerCard
+from tennis_sim.ui.text import Text
+from tennis_sim.managers.roster import fill_missing_player_details, generate_roster
 
 
 class TeamScene:

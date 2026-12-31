@@ -1,8 +1,8 @@
 import pygame
 
-from ui.button import Button
-from ui.container import UIContainer
-from ui.text import Text
+from tennis_sim.ui.button import Button
+from tennis_sim.ui.container import UIContainer
+from tennis_sim.ui.text import Text
 
 
 class EventScene:

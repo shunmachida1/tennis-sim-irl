@@ -1,7 +1,7 @@
 import pygame
-from ui.button import Button
-from ui.text import Text
-from ui.container import UIContainer
+from tennis_sim.ui.button import Button
+from tennis_sim.ui.text import Text
+from tennis_sim.ui.container import UIContainer
 
 class StartScene:
     def __init__(self):

@@ -3,23 +3,23 @@ import random
 import pygame
 
 
-from managers.game_state import GameState
+from tennis_sim.managers.game_state import GameState
 
-from managers.event_manager import EventManager
-from managers.season_manager import SeasonManager
-from managers.save_manager import SaveManager
+from tennis_sim.managers.event_manager import EventManager
+from tennis_sim.managers.season_manager import SeasonManager
+from tennis_sim.managers.save_manager import SaveManager
 
-from scenes.event_scene import EventScene
-from scenes.decisions_scene import DecisionsScene
-from scenes.home_scene import HomeScene
-from scenes.play_scene import PlayScene
-from scenes.player_scene import PlayerScene
-from scenes.save_scene import SaveScene
-from scenes.schedule_scene import ScheduleScene
-from scenes.start_scene import StartScene
-from scenes.team_scene import TeamScene
-from scenes.upgrade_scene import UpgradeScene
-from scenes.coach_selection_scene import CoachSelectionScene
+from tennis_sim.scenes.event_scene import EventScene
+from tennis_sim.scenes.decisions_scene import DecisionsScene
+from tennis_sim.scenes.home_scene import HomeScene
+from tennis_sim.scenes.play_scene import PlayScene
+from tennis_sim.scenes.player_scene import PlayerScene
+from tennis_sim.scenes.save_scene import SaveScene
+from tennis_sim.scenes.schedule_scene import ScheduleScene
+from tennis_sim.scenes.start_scene import StartScene
+from tennis_sim.scenes.team_scene import TeamScene
+from tennis_sim.scenes.upgrade_scene import UpgradeScene
+from tennis_sim.scenes.coach_selection_scene import CoachSelectionScene
 
 
 SCREEN_SIZE = (960, 540)
